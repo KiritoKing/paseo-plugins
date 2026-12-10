@@ -73,6 +73,42 @@ importers:
         specifier: ^4.4.3
         version: 4.6.7
 
+  packages/paseo-auto-retry:
+    devDependencies:
+      '@getpaseo/plugin':
+        specifier: 0.19.3
+        version: 0.19.3(@getpaseo/client@0.19.3)(@getpaseo/protocol@0.19.3)(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.1.0))(react@19.1.0)(typescript@5.9.3)(zod@4.6.7)
+      '@getpaseo/protocol':
+        specifier: 0.19.3
+        version: 0.19.3
+      '@tanstack/react-query':
+        specifier: ^5.90.11
+        version: 5.104.2(react@19.1.0)
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.5
+      '@types/react':
+        specifier: ~19.2.0
+        version: 19.2.18
+      react:
+        specifier: 19.1.0
+        version: 19.1.0
+      react-dom:
+        specifier: 19.1.0
+        version: 19.1.0(react@19.1.0)
+      react-native:
+        specifier: 0.81.5
+        version: 0.81.5(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.1.0)
+      tsx:
+        specifier: ^4.20.0
+        version: 4.23.15
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      zod:
+        specifier: ^4.4.3
+        version: 4.6.7
+
   packages/paseo-ux:
     devDependencies:
       '@getpaseo/plugin':
@@ -486,6 +522,9 @@ packages:
   '@getpaseo/client@0.11.2':
     resolution: {integrity: sha512-F5483GAkhbitCoJi3Xy+RbIS9ja6Hy+NToOl8J3b5bIFhrttO4sofETCW2Q2LVFDTyQq0v24z8ZQpvwuyV/IUg==}
 
+  '@getpaseo/client@0.19.3':
+    resolution: {integrity: sha512-oi/PPrIxGK2yY3p/9MqalM2C2tfxriPAlZknzRK5NIl0Lvq4DBhM9QGSJ91rXCFjjJekqy2iSI8MZ8iGy51UqA==}
+
   '@getpaseo/plugin@0.11.1':
     resolution: {integrity: sha512-OVekDrwjh4TJXdWLqAA+BfhixFSPHGpnJ/7SqludG3c6L/ucNaatezLiCyAoYx50ynHpc3RnbbxHIIGsGlGAdg==}
     peerDependencies:
@@ -510,17 +549,35 @@ packages:
       react-native:
         optional: true
 
+  '@getpaseo/plugin@0.19.3':
+    resolution: {integrity: sha512-MRHAcnc8ryZvk/FLjki4ryAtm8rOV74ciViYmxwVtathy8ixiGBXU3tOZWQfrGJAGZxmrSVppn9Sh8ZRQ3xL/w==}
+    peerDependencies:
+      '@getpaseo/client': 0.19.3
+      '@getpaseo/protocol': 0.19.3
+      react: '>=19.1.0 <20'
+      react-native: '>=0.81.5'
+      zod: ^4.4.3
+    peerDependenciesMeta:
+      react-native:
+        optional: true
+
   '@getpaseo/protocol@0.11.1':
     resolution: {integrity: sha512-L3/wI9/lDGfcY/0JEkbOt2pQ/pQzEziVd4sNvFap90eo5ItU6Nf+IIznJFKnJkhaDG0Pono8kmugqspgbostxQ==}
 
   '@getpaseo/protocol@0.11.2':
     resolution: {integrity: sha512-C+YZ5aZs+X3ygKJnpL1IZ9MvMcmGz7waPV0UYusaTFg+bPSl2jW2HOEYlxUALucwTnDYwsFgi+rAzKAihHWkXQ==}
 
+  '@getpaseo/protocol@0.19.3':
+    resolution: {integrity: sha512-HgO44FrRjKwY9M/aOxXQRCnWN0+1sYOpHs0o+xnPkn33ItbAE+rAoKglWupE+EZ7jv9XT6YtoJ8diQBj8U5JSg==}
+
   '@getpaseo/relay@0.11.1':
     resolution: {integrity: sha512-H2VFDdRRTR11RyGOZH1uoN1g24ZqlktPLq/0YYAryLNlmrRCIxu+z1dv3M0R6/sV6Tje/1ejxi7lGpQA2Pvd6w==}
 
   '@getpaseo/relay@0.11.2':
     resolution: {integrity: sha512-eJ6/apJDWGyxdMbCH59DKhY4GcvbqQCFdeKQG3Rmy4jBvAeEuqC0XeuJd5lD5o2PcCeguzH37qeKFasODOpRSw==}
+
+  '@getpaseo/relay@0.19.3':
+    resolution: {integrity: sha512-B+DWOUlWiSYCJjIB/9NcTLpg1fJJ5jNKY/MI0Ks2/nSbQ3WPfLklfmwkR5Ho1Db83HhI38kFlAW0rdBi8tsjtA==}
 
   '@isaacs/ttlcache@1.4.1':
     resolution: {integrity: sha512-RQgQ4uQ+pLbqXfOmieB91ejmLwvSgv9nLx6sT6sD83s7umBypgg+OIBOBbEUiJXrfpnp9j0mRhYYdzp9uqq3lA==}
@@ -576,6 +633,18 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@noble/ciphers@2.5.0':
+    resolution: {integrity: sha512-8GB6VZwFrAex77/Mu3UBHhoTKxod8lc0yXxoGyhhyp9uXDLBVE4LoIQCJyOcQInmU7s7GcT0jqa3Vm7aTu7Xww==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/curves@2.5.0':
+    resolution: {integrity: sha512-5PmvPl+TYtKIANX9oGbLxmwjRI2LDwO4jtu5KdHZxm+jVKpRcs8BGlBj3kZjIPkYnVMyEzEzdSXHtsuhcMuidQ==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/hashes@2.5.0':
+    resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
+    engines: {node: '>= 20.19.0'}
 
   '@react-native/assets-registry@0.81.5':
     resolution: {integrity: sha512-705B6x/5Kxm1RKRvSv0ADYWm5JOnoiQ1ufW7h8uu2E6G9Of/eE6hP/Ivw3U5jI16ERqZxiKQwk34VJbB0niX9w==}
@@ -1067,6 +1136,14 @@ packages:
 
   hyphenate-style-name@1.1.0:
     resolution: {integrity: sha512-WDC/ui2VVRrz3jOVi+XtjqkDjiVjTtFaAGiW37k6b+ohyQ5wYDOGkvCZa8+H0nx3gyvv0+BST9xuOgIyGQ00gw==}
+
+  i18next@26.7.2:
+    resolution: {integrity: sha512-RsOY3BeaCDdkk52NeJSFAXELQ2rQXBO/tOub6L8ue2ICPfR/FRDWDOfEDg4xMPd1SqO5goVYQ6i72qWEUB/PPw==}
+    peerDependencies:
+      typescript: ^5 || ^6 || ^7
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   imurmurhash@0.1.4:
     resolution: {integrity: sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA==}
@@ -1734,9 +1811,6 @@ packages:
     resolution: {integrity: sha512-GZtjxm/J/4TSxuL3FNYjCmLktBTnIw/rVmKSIyKeYAZpmJB2ig9VauCC5xsa82GNKVKDAqpOn3KVzNt0zmrU0g==}
     engines: {node: '>=12'}
 
-  zod@4.4.3:
-    resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
-
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
@@ -2056,6 +2130,16 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
+  '@getpaseo/client@0.19.3':
+    dependencies:
+      '@getpaseo/protocol': 0.19.3
+      '@getpaseo/relay': 0.19.3
+      ws: 8.22.0
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
   '@getpaseo/plugin@0.11.1(@getpaseo/client@0.11.1)(@getpaseo/protocol@0.11.1)(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.1.0))(react@19.1.0)(zod@4.6.7)':
     dependencies:
       '@agentclientprotocol/sdk': 1.8.0(zod@4.6.7)
@@ -2078,12 +2162,31 @@ snapshots:
     optionalDependencies:
       react-native: 0.81.5(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.1.0)
 
+  '@getpaseo/plugin@0.19.3(@getpaseo/client@0.19.3)(@getpaseo/protocol@0.19.3)(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.1.0))(react@19.1.0)(typescript@5.9.3)(zod@4.6.7)':
+    dependencies:
+      '@agentclientprotocol/sdk': 1.8.0(zod@4.6.7)
+      '@getpaseo/client': 0.19.3
+      '@getpaseo/protocol': 0.19.3
+      i18next: 26.7.2(typescript@5.9.3)
+      react: 19.1.0
+      use-sync-external-store: 1.7.0(react@19.1.0)
+      zod: 4.6.7
+    optionalDependencies:
+      react-native: 0.81.5(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.1.0)
+    transitivePeerDependencies:
+      - typescript
+
   '@getpaseo/protocol@0.11.1':
     dependencies:
       semver: 7.8.5
-      zod: 4.4.3
+      zod: 4.6.7
 
   '@getpaseo/protocol@0.11.2':
+    dependencies:
+      semver: 7.8.5
+      zod: 4.6.7
+
+  '@getpaseo/protocol@0.19.3':
     dependencies:
       semver: 7.8.5
       zod: 4.6.7
@@ -2099,6 +2202,18 @@ snapshots:
 
   '@getpaseo/relay@0.11.2':
     dependencies:
+      base64-js: 1.5.1
+      tweetnacl: 1.0.3
+      ws: 8.22.0
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
+  '@getpaseo/relay@0.19.3':
+    dependencies:
+      '@noble/ciphers': 2.5.0
+      '@noble/curves': 2.5.0
+      '@noble/hashes': 2.5.0
       base64-js: 1.5.1
       tweetnacl: 1.0.3
       ws: 8.22.0
@@ -2194,6 +2309,14 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  '@noble/ciphers@2.5.0': {}
+
+  '@noble/curves@2.5.0':
+    dependencies:
+      '@noble/hashes': 2.5.0
+
+  '@noble/hashes@2.5.0': {}
 
   '@react-native/assets-registry@0.81.5': {}
 
@@ -2736,6 +2859,10 @@ snapshots:
       - supports-color
 
   hyphenate-style-name@1.1.0: {}
+
+  i18next@26.7.2(typescript@5.9.3):
+    optionalDependencies:
+      typescript: 5.9.3
 
   imurmurhash@0.1.4: {}
 
@@ -3506,7 +3633,5 @@ snapshots:
       string-width: 4.2.3
       y18n: 5.0.8
       yargs-parser: 21.1.1
-
-  zod@4.4.3: {}
 
   zod@4.6.7: {}

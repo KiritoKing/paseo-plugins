@@ -1,0 +1,16 @@
+{
+  "id": "paseo-auto-retry",
+  "name": "Paseo Auto Retry",
+  "description": "Automatically retries main agent turns with bounded backoff after recoverable harness errors.",
+  "icon": "assets/icon.png",
+  "media": ["assets/cover.png", "assets/settings-en.png"],
+  "requirements": {
+    "paseo": ">=0.16.0"
+  },
+  "translations": {
+    "zh-CN": {
+      "name": "Paseo 自动重试",
+      "description": "检测到可恢复的 agent harness 错误时自动按退避策略续跑，支持内置与自定义规则及倒计时控制。"
+    }
+  }
+}
