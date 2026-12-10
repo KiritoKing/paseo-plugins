@@ -6,6 +6,7 @@
 | --- | --- | --- | --- |
 | [Paseo Essentials](packages/paseo-ux/README.md) | `paseo-ux` | `>=0.11.2` | 会话阅读、每轮 Git 变更、附件、图片查看及工作区会话历史 |
 | [AIW Companion](packages/paseo-aiw-companion/README.md) | `aiw-companion` | `>=0.11.1` | AIW 多仓文件树、Diff、搜索与布局 |
+| [Paseo Auto Retry](packages/paseo-auto-retry/README.md) | `paseo-auto-retry` | `>=0.16.0` | 可恢复的 agent harness 错误自动退避续跑、内置/自定义规则与倒计时控制 |
 
 历史验证记录涉及 Paseo 0.11.2。它是一个历史验证版本，不代表声明兼容范围中的所有版本都经过验证，也不构成对未来版本的保证。各插件的运行时要求和数据访问说明见对应 README。
 
@@ -16,6 +17,7 @@
 ```sh
 paseo plugin add git:KiritoKing/paseo-plugins --path packages/paseo-ux
 paseo plugin add git:KiritoKing/paseo-plugins --path packages/paseo-aiw-companion
+paseo plugin add git:KiritoKing/paseo-plugins --path packages/paseo-auto-retry
 ```
 
 安装在对应的 Paseo daemon 上。目录安装时请保留对应源码目录。会话阅读设置位于 Essentials 中，包括“全部折叠（仅输出）”、正文排版、思考和可选工具样式。插件跟随宿主配色，不提供或切换主题。旧主题插件的会话偏好迁移见[迁移说明](docs/migration.md)，内容归属和兼容边界见[会话阅读实现约定](docs/conversation-reading.md)。
@@ -41,6 +43,8 @@ pnpm --filter @chlrc/paseo-ux typecheck
 pnpm --filter @chlrc/paseo-ux test
 pnpm --filter @chlrc/paseo-aiw-companion typecheck
 pnpm --filter @chlrc/paseo-aiw-companion test
+pnpm --filter @chlrc/paseo-auto-retry typecheck
+pnpm --filter @chlrc/paseo-auto-retry test
 ```
 
 插件由 Paseo 编译 TypeScript 入口，不需要预构建。要在本机开发时加载插件，可从仓库根目录执行 `paseo plugin install ./packages/<package-directory>`，修改后重载对应安装 ID；远端使用时须安装到相应 daemon。Essentials 的组件夹具与会话阅读夹具见[浏览器文档](packages/paseo-ux/tests/browser/README.md)。
