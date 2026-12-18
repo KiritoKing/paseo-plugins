@@ -1,6 +1,8 @@
 name: Prepare or publish a plugin
 
 on:
+  push:
+    tags: ['paseo-*-v*']
   workflow_dispatch:
     inputs:
       package:
@@ -10,6 +12,7 @@ on:
         options:
           - paseo-ux
           - paseo-aiw-companion
+          - paseo-auto-retry
       version:
         description: Exact version already recorded in the package manifest
         required: true
@@ -28,12 +31,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: release-${{ inputs.package }}
-  cancel-in-progress: false
-
 jobs:
   prepare:
+    if: github.event_name == 'workflow_dispatch' || (github.event.created && !github.event.deleted)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -45,6 +45,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Require the tagged commit to be on main
+        if: github.event_name == 'push'
+        run: git merge-base --is-ancestor HEAD refs/remotes/origin/main
       - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
         with:
           run_install: false
@@ -76,7 +80,12 @@ jobs:
           retention-days: 7
 
   publish:
-    if: inputs.publish && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'push' && github.ref_type == 'tag') ||
+      (inputs.publish && github.ref == 'refs/heads/main')
+    concurrency:
+      group: release-${{ needs.prepare.outputs.name }}
+      cancel-in-progress: false
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -57,7 +57,7 @@ Git 源码安装 AIW Companion 时，daemon 通过 `pnpm install --prod --frozen
 
 `pnpm pack:release` 会在 `work/packages/` 生成 `.tgz` 包供检查和消费者安装验证；它只生成文件，不会发布到 npm。
 
-手动发行 workflow 默认只生成可下载产物。发布需要单独选择发布选项并配置 GitHub/npm 授权，详见[贡献指南](CONTRIBUTING.md)。
+推送经批准的 `<插件目录>-v<版本号>` 标签会触发该插件的 npm 发布流程。手动入口默认只生成可下载产物。标签规则和 GitHub/npm 授权要求见[贡献指南](CONTRIBUTING.md)。
 
 ## 版本与变更记录
 

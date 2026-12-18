@@ -58,7 +58,7 @@ Paseo 在编译时也解析被 JavaScript 构建器擦除的类型导入。非�
 
 ## 版本和变更记录
 
-两个插件分别维护版本号和 CHANGELOG。修改插件时更新受影响包的变更记录：[Paseo Essentials](packages/paseo-ux/CHANGELOG.md)、[AIW Companion](packages/paseo-aiw-companion/CHANGELOG.md)。共享工程调整按实际影响分别记录。尚未发布的工程调整记在 `Unreleased`，当前版本条目只概述仓库元数据所对应的能力，不虚构发行日期或发布状态。
+各插件分别维护版本号和 CHANGELOG。修改插件时更新受影响包的变更记录：[Paseo Essentials](packages/paseo-ux/CHANGELOG.md)、[AIW Companion](packages/paseo-aiw-companion/CHANGELOG.md)、[Auto Retry](packages/paseo-auto-retry/CHANGELOG.md)。共享工程调整按实际影响分别记录。尚未发布的工程调整记在 `Unreleased`，当前版本条目只概述仓库元数据所对应的能力，不虚构发行日期或发布状态。
 
 ## 打包产物
 
@@ -66,6 +66,8 @@ Paseo 在编译时也解析被 JavaScript 构建器擦除的类型导入。非�
 
 已有同名产物时脚本会拒绝覆盖；先保留或移动需要的产物，再重新准备。仓库版本号与 CHANGELOG 的发布条目需要在单独确认的发行变更中确定。
 
-手动发行入口见 [release.yml](.github/workflows/release.yml)。默认 `publish=false`，完成检查后只上传选定插件的 tarball。版本输入必须与包内版本一致；预发布版本使用 `next`。实际发布要求从 `main` 手动选择 `publish=true`，并经过 `npm` environment。
+[release.yml](.github/workflows/release.yml) 支持按插件发布。经维护者批准，合并版本号和变更记录后，在已通过检查的 `main` 提交上推送新标签 `<插件目录>-v<版本号>`，例如 `paseo-ux-v1.2.3`。推送此类标签即请求公开发布。工作流会验证提交属于 `main` 历史，版本与该提交中插件的 `package.json` 完全一致，然后运行检查、打包并将选中的产物交给 `npm` environment。稳定版使用 `latest`，预发布版使用 `next`。普通分支推送、标签删除和移动都不会发包。
 
-首次启用发布前，由维护者在 GitHub 配置该 environment 的审核规则，在 npm 确认 scope/包所有权、首次发布所需准备，以及指向本仓库 `release.yml` 和 `npm` environment 的 trusted publisher。当前提交不代表这些外部设置已经完成。云端发布使用支持 OIDC 的 npm；本地脚本没有发布入口。发布失败后先核验注册表中的版本和 dist-tag，再决定是否重试。
+手动入口默认 `publish=false`，只上传选定插件的 tarball，适合预演。手动发布仍要求从 `main` 选择 `publish=true`。两个入口共享按包排队、重复版本检查及 OIDC 授权。首次启用前请限制发布标签的创建和修改权限，检查 `npm` environment 允许相应标签和主分支，并设置审核规则。
+
+维护者还需在 npm 确认 scope/包所有权、首次发布所需准备，以及指向本仓库 `release.yml` 和 `npm` environment 的 trusted publisher。当前提交不代表这些外部设置已经完成。云端发布使用支持 OIDC 的 npm；本地脚本没有发布入口。发布失败后先核验注册表中的版本和 dist-tag，再决定是否重试。
